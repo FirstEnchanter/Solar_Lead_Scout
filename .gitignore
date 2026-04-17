@@ -1,0 +1,12 @@
+﻿# Secrets
+.env
+credentials.json
+token.json
+
+# Environment
+.venv/
+__pycache__/
+*.pyc
+
+# Data
+logs/
