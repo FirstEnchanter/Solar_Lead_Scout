@@ -1,5 +1,5 @@
-﻿"""
-Solar Lead Scout â€” Real Estate Service (Apify)
+"""
+Solar Lead Scout  Real Estate Service (Apify)
 Uses maxcopell/zillow-zip-search to find recently sold homes by zip code.
 Actor docs: https://apify.com/maxcopell/zillow-zip-search
 """
@@ -10,7 +10,7 @@ from apify_client import ApifyClient
 APIFY_TOKEN     = os.getenv("APIFY_API_TOKEN", "")
 DAYS_SINCE_SOLD = int(os.getenv("DAYS_SINCE_SOLD", "90"))
 
-# Zillow ZIP Code Search Scraper â€” built for zip-based searches
+# Zillow ZIP Code Search Scraper  built for zip-based searches
 ACTOR_ID = "maxcopell/zillow-zip-search"
 
 
@@ -21,7 +21,7 @@ def fetch_recently_sold(lat: float, lng: float, zip_codes: list[str] = []) -> li
     """
     if not APIFY_TOKEN or APIFY_TOKEN == "PASTE_YOUR_APIFY_TOKEN_HERE":
         raise ValueError(
-            "APIFY_API_TOKEN is not set in Solar_Lead_Scout/.env\n"
+            "APIFY_API_TOKEN is not set in SolarLeadBot/.env\n"
             "Get yours free at https://console.apify.com/account/integrations"
         )
 
@@ -113,4 +113,3 @@ def fetch_recently_sold(lat: float, lng: float, zip_codes: list[str] = []) -> li
         })
 
     return results
-

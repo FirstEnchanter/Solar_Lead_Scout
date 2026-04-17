@@ -1,5 +1,5 @@
 """
-Solar Lead Scout — Google Sheets Client
+Solar Lead Scout  Google Sheets Client
 Handles all spreadsheet interactions:
 - Creating the sheet on first run
 - Checking for existing addresses (dedup + 30-day visit filter)

@@ -1,6 +1,6 @@
-﻿import os, sys
+import os, sys
 
-# Ensure we can import from Solar_Lead_Scout and its services
+# Ensure we can import from SolarLeadBot and its services
 BOT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, BOT_DIR)
 
@@ -23,4 +23,3 @@ for r in results[:3]:
     print(f"       {r['address']}, {r['city']} {r['state']} | Sold: {r['sold_date']} | {r['beds']}bd/{r['baths']}ba | ${r['price']}")
 
 print("[3] DONE")
-

@@ -1,5 +1,5 @@
 """
-Solar Lead Scout — Geocoder Service
+Solar Lead Scout  Geocoder Service
 Converts a zip code to (latitude, longitude) using pgeocode (no API key required).
 """
 import pgeocode
@@ -21,4 +21,4 @@ def zip_to_coords(zip_code: str) -> tuple[float, float] | None:
 
 if __name__ == "__main__":
     coords = zip_to_coords("10001")
-    print(f"NYC (10001) → {coords}")
+    print(f"NYC (10001)  {coords}")

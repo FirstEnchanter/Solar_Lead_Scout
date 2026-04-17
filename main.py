@@ -1,5 +1,5 @@
-﻿"""
-Residential Lead Scout â€” Main Entry Point
+"""
+Residential Lead Scout  Main Entry Point
 """
 import os
 import sys
@@ -27,7 +27,7 @@ except ImportError:
 TOKEN = os.getenv("DISCORD_BOT_TOKEN")
 if not TOKEN or TOKEN == "PASTE_YOUR_BOT_TOKEN_HERE":
     print("ERROR: DISCORD_BOT_TOKEN is not set in your .env file.")
-    print("Open Solar_Lead_Scout/.env and paste your bot token.")
+    print("Open SolarLeadBot/.env and paste your bot token.")
     sys.exit(1)
 
 # Bot setup
@@ -57,4 +57,3 @@ if __name__ == "__main__":
         if guardian:
             guardian.report_error("LeadScoutBot", str(e))
         sys.exit(1)
-

@@ -1,5 +1,5 @@
 """
-Residential Lead Scout — Bot Command Handler
+Residential Lead Scout  Bot Command Handler
 Listens for DMs containing a 5-digit zip code and runs the full lead pipeline.
 """
 import re
@@ -23,33 +23,33 @@ ZIP_PATTERN = re.compile(r"^\s*(\d{5})\s*$")
 def make_success_embed(zip_code: str, added: int, skipped: int, sheet_url: str, leads: list[dict]) -> discord.Embed:
     """Creates a rich Discord embed for a successful search."""
     embed = discord.Embed(
-        title=f"📍 Lead Search — Zip Code {zip_code}",
+        title=f" Lead Search  Zip Code {zip_code}",
         color=0x2ECC71,  # Green
     )
-    embed.add_field(name="✅ New Leads Added", value=str(added), inline=True)
-    embed.add_field(name="⏭️ Skipped (Duplicate)", value=str(skipped), inline=True)
-    embed.add_field(name="📊 View Sheet", value=f"[Open Google Sheet]({sheet_url})", inline=False)
+    embed.add_field(name=" New Leads Added", value=str(added), inline=True)
+    embed.add_field(name=" Skipped (Duplicate)", value=str(skipped), inline=True)
+    embed.add_field(name=" View Sheet", value=f"[Open Google Sheet]({sheet_url})", inline=False)
 
     if leads:
         preview_lines = []
         for prop in leads[:5]:   # Show max 5 in Discord to keep it clean
             price = f"${int(prop['price']):,}" if str(prop.get("price", "")).isdigit() else prop.get("price", "N/A")
             preview_lines.append(
-                f"• **{prop['address']}**, {prop['city']}\n"
-                f"  {price} · {prop['beds']}bd/{prop['baths']}ba"
+                f" **{prop['address']}**, {prop['city']}\n"
+                f"  {price}  {prop['beds']}bd/{prop['baths']}ba"
             )
         embed.add_field(
-            name=f"🏠 New Leads Preview (showing {min(len(leads), 5)} of {added})",
-            value="\n".join(preview_lines) or "—",
+            name=f" New Leads Preview (showing {min(len(leads), 5)} of {added})",
+            value="\n".join(preview_lines) or "",
             inline=False,
         )
 
-    embed.set_footer(text="Residential Lead Scout · !stats | !limit <mi> | !sheet <url>")
+    embed.set_footer(text="Residential Lead Scout  !stats | !limit <mi> | !sheet <url>")
     return embed
 
 
 def make_error_embed(title: str, message: str) -> discord.Embed:
-    embed = discord.Embed(title=f"⚠️ {title}", description=message, color=0xE74C3C)
+    embed = discord.Embed(title=f" {title}", description=message, color=0xE74C3C)
     embed.set_footer(text="Solar Lead Scout")
     return embed
 
@@ -80,7 +80,7 @@ def register_events(bot: commands.Bot):
             
             try:
                 set_sheet_url(url)
-                await message.channel.send("✅ **Google Sheet URL updated!** New leads will be sent to this sheet.")
+                await message.channel.send(" **Google Sheet URL updated!** New leads will be sent to this sheet.")
             except Exception as e:
                 await message.channel.send(embed=make_error_embed("Error", f"Could not update sheet URL: {e}"))
             return
@@ -91,12 +91,12 @@ def register_events(bot: commands.Bot):
         if content.lower() == "!stop":
             try:
                 if await bot.is_owner(message.author):
-                    await message.channel.send("🛑 **Shutting down System Node...** The command box will now close.")
+                    await message.channel.send(" **Shutting down System Node...** The command box will now close.")
                     await asyncio.sleep(1)
                     await bot.close()
                     sys.exit(0)
                 else:
-                    await message.channel.send("⛔ **Access Denied.** Only the System Admin can stop this bot.")
+                    await message.channel.send(" **Access Denied.** Only the System Admin can stop this bot.")
             except Exception as e:
                 print(f"Error checking owner during !stop: {e}")
             return
@@ -121,12 +121,12 @@ def register_events(bot: commands.Bot):
                     available_zips = [z for z in zip_codes if z not in scouted]
                     
                     if not available_zips:
-                        await message.channel.send(f"✅ **Mission Accomplished!** All neighborhoods in **{location}** have already been scouted.")
+                        await message.channel.send(f" **Mission Accomplished!** All neighborhoods in **{location}** have already been scouted.")
                         return
                     
                     # Select ONLY ONE zip code for this search
                     target_zip = available_zips[0]
-                    await message.channel.send(f"🔍 **Strategic Search:** Selecting neighborhood / zip `{target_zip}` from {len(available_zips)} remaining areas in {location}.")
+                    await message.channel.send(f" **Strategic Search:** Selecting neighborhood / zip `{target_zip}` from {len(available_zips)} remaining areas in {location}.")
 
                     # 3. Fetch Listing (Single Zip now)
                     all_listings = await asyncio.to_thread(fetch_recently_sold, 0, 0, [target_zip])
@@ -143,11 +143,11 @@ def register_events(bot: commands.Bot):
                     allowed, current, rem = await asyncio.to_thread(can_call_api)
                     if not allowed:
                         reset_date = get_next_reset_date()
-                        quota_msg = f"⚠️ **Hard Limit Reached!** You have sent {current} Solar API calls this month.\n\nNext Reset: **{reset_date}**"
+                        quota_msg = f" **Hard Limit Reached!** You have sent {current} Solar API calls this month.\n\nNext Reset: **{reset_date}**"
                         await message.channel.send(embed=make_error_embed("Quota Guard", quota_msg))
                         return
 
-                    await message.channel.send(f"🏠 **Found {len(all_listings)} potential homes.** Applying System Quota Guard (Balance: {rem}).")
+                    await message.channel.send(f" **Found {len(all_listings)} potential homes.** Applying System Quota Guard (Balance: {rem}).")
 
                     # 6. Solar Vetting (Enrich Top 10)
                     final_leads = all_listings[:10] # Reduced to 10 for efficiency
@@ -155,7 +155,7 @@ def register_events(bot: commands.Bot):
                         # Check quota per call in loop
                         allowed, _, _ = await asyncio.to_thread(can_call_api, increment=1)
                         if not allowed:
-                            await message.channel.send("🚧 **Soft Limit Hit mid-run.** Processing remaining leads without solar scores.")
+                            await message.channel.send(" **Soft Limit Hit mid-run.** Processing remaining leads without solar scores.")
                             break
                             
                         full_addr = f"{lead['address']}, {lead['city']}, {lead['zip_code']}"
@@ -168,7 +168,7 @@ def register_events(bot: commands.Bot):
                     # 8. Respond
                     embed = make_success_embed(f"{target_zip} (Next Area)", added, skipped, sheet_url, final_leads[:added])
                     if os.getenv("GOOGLE_MAPS_API_KEY") is None:
-                        embed.set_footer(text="⚠️ Solar API Key missing. Using simulated scores.")
+                        embed.set_footer(text=" Solar API Key missing. Using simulated scores.")
                     await message.channel.send(embed=embed)
                     
                 except Exception as e:
@@ -181,12 +181,12 @@ def register_events(bot: commands.Bot):
                 try:
                     total, zip_count = await asyncio.to_thread(get_total_leads)
                     stats_embed = discord.Embed(
-                        title="📊 Cumulative Ecosystem Statistics",
+                        title=" Cumulative Ecosystem Statistics",
                         color=0x3498db # Blue
                     )
-                    stats_embed.add_field(name="📦 Total Leads Collected", value=f"**{total:,}**", inline=False)
-                    stats_embed.add_field(name="📍 Markets covered", value=f"**{zip_count}** Zip Codes", inline=False)
-                    stats_embed.set_footer(text="Solar Lead Scout · Data pulled from Google Sheets")
+                    stats_embed.add_field(name=" Total Leads Collected", value=f"**{total:,}**", inline=False)
+                    stats_embed.add_field(name=" Markets covered", value=f"**{zip_count}** Zip Codes", inline=False)
+                    stats_embed.set_footer(text="Solar Lead Scout  Data pulled from Google Sheets")
                     await message.channel.send(embed=stats_embed)
                 except Exception as e:
                     await message.channel.send(embed=make_error_embed("Stats Error", f"Could not retrieve totals: {e}"))
@@ -199,7 +199,7 @@ def register_events(bot: commands.Bot):
                 if len(parts) < 2: raise ValueError()
                 miles = int(parts[1])
                 os.environ["SEARCH_RADIUS_MILES"] = str(miles)
-                await message.channel.send(f"🎯 **Search limit updated!** Radius set to `{miles} miles`. *(Note: This applies to future coordinate-based searches)*")
+                await message.channel.send(f" **Search limit updated!** Radius set to `{miles} miles`. *(Note: This applies to future coordinate-based searches)*")
             except:
                 await message.channel.send(embed=make_error_embed("Invalid Limit", "Please provide a number: `!limit 15`"))
             return

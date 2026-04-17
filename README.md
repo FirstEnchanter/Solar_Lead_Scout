@@ -1,10 +1,10 @@
-# 📍 Solar Lead Scout
+#  Solar Lead Scout
 
 A Python-powered Discord bot that automates the discovery and tracking of high-quality leads for door-to-door solar sales.
 
 ---
 
-## 🚀 Key Features
+##  Key Features
 
 - **Zip Code Search**: Simply DM the bot a 5-digit zip code to trigger a lead search.
 - **Smart Filtering**: Automatically excludes apartments, commercial properties, and lots to focus on viable residential prospects.
@@ -16,7 +16,7 @@ A Python-powered Discord bot that automates the discovery and tracking of high-q
 
 ---
 
-## 🛠️ Setup & Installation
+##  Setup & Installation
 
 ### 1. Prerequisites
 - **Python 3.10+**
@@ -49,14 +49,14 @@ python main.py
 
 ---
 
-## 🎮 Commands
+##  Commands
 
 - **[Zip Code]**: Send any 5-digit zip code (e.g., `19104`) in a DM to the bot to start a search.
 - **`!sheet <URL>`**: Dynamically update the Google Sheet URL where leads are sent.
 
 ---
 
-## 📂 Project Structure
+##  Project Structure
 
 - `bot/`: Discord bot event handlers and command logic.
 - `services/`:
